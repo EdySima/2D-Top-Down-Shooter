@@ -1,6 +1,6 @@
 # 2D Top-Down Shooter
 
-A small arcade game for **DOS**, written entirely in **8086 assembly** (MASM/TASM syntax).
+A small arcade game for **DOS**, written entirely in **x86 assembly** (MASM/TASM syntax).
 You control a rotating ship in the middle of the screen and shoot the red circles that
 float up from the bottom. Every enemy you hit gives you one point.
 
