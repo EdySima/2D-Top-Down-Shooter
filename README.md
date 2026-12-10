@@ -101,7 +101,9 @@ Because this application is written in 16-bit Assembly for MS-DOS, modern 64-bit
 
 2. **A 16-bit Assembler and Linker** (only required if you want to assemble `GAME.asm` from source):
 
-   * **MASM** (`MASM.EXE` + `LINK.EXE`) **or** (There are already provided within the project's files) 
+   * **MASM** (`MASM.EXE` + `LINK.EXE`) - There are already provided within the project's files
+   
+   **or** 
 
    * **TASM** (`TASM.EXE` + `TLINK.EXE`).
 
