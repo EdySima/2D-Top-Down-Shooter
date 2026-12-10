@@ -54,8 +54,7 @@ can reach every edge and corner but never leaves the visible area.
 - **Shooting** - up to 10 bullets can be on screen at once (`BULLET_MAX`).
 - **Enemies** - circles drawn with an integer midpoint (Bresenham-style) circle algorithm.
   Enemies spawn in one of 10 vertical lanes, chosen with the BIOS clock as a random source.
-- **Collision detection** - bullet vs. enemy, using a bounding-box overlap test on the
-  circles' radii.
+- **Collision detection** - bullet vs. enemy, using a bounding-box overlap test.
 - **Score** - a 5-digit counter (`SCOR:00000`) drawn in the top-right corner using the BIOS
   font. The counter wraps back to 0 after 65535.
 - **Flicker-free rendering** - double buffering with two video pages (see below).
@@ -63,6 +62,14 @@ can reach every edge and corner but never leaves the visible area.
 
 **Note:** Only "bottom -> top" enemies are spawned right now, but the movement code already supports all
 four directions.
+
+
+### A note about "Jump out of range"
+
+Conditional jumps (`JE`, `JGE`, `JB`, ...) on the x86 can only reach 127 bytes forward or 
+backward. Some assemblers (TASM, MASM) refuse to assemble a
+jump that is too far; others silently convert it. The code is written so that
+**no conditional jump is longer than about 90 bytes**, using small "trampoline" labels.
 
 
 ## Technical overview
@@ -94,7 +101,7 @@ Because this application is written in 16-bit Assembly for MS-DOS, modern 64-bit
 
 2. **A 16-bit Assembler and Linker** (only required if you want to assemble `GAME.asm` from source):
 
-   * **MASM** (`MASM.EXE` + `LINK.EXE`) **or**
+   * **MASM** (`MASM.EXE` + `LINK.EXE`) **or** (There are already provided within the project's files) 
 
    * **TASM** (`TASM.EXE` + `TLINK.EXE`).
 
@@ -144,14 +151,6 @@ If you only have the `GAME.asm` source file, generate the `GAME.EXE` executable 
   ```
 
 *(Note: The trailing `;` in the MASM/LINK commands skips the interactive prompts for intermediate filenames).*
-
-### A note about "Jump out of range"
-
-Conditional jumps (`JE`, `JGE`, `JB`, ...) on the x86 can only reach 127 bytes forward or 
-backward. Some assemblers (TASM, MASM) refuse to assemble a
-jump that is too far; others silently convert it. The code is written so that
-**no conditional jump is longer than about 90 bytes**, using small "trampoline" labels.
-
 
 ### Step 4: Run the Game
 
